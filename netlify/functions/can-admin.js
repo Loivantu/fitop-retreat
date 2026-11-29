@@ -6,6 +6,7 @@
 // chủ nhà) vì đây là màn hình nội bộ. Ghi bằng service_role.
 import { admin, json } from './_lib/supabase.js';
 import { requireAdmin } from './_lib/adminauth.js';
+import { SITE, canUrl, pingIndexNow } from './_lib/seo.js';
 
 const BUCKET = 'can-anh';
 const TRANG_THAI = new Set(['cho_duyet', 'da_duyet', 'tu_choi', 'an']);
@@ -48,8 +49,15 @@ export default async (req) => {
     const patch = { trang_thai: tt, ghi_chu_duyet: String(b.ghi_chu_duyet || '').slice(0, 500) || null };
     if (tt === 'da_duyet' || tt === 'tu_choi') patch.duyet_at = new Date().toISOString();
 
-    const { data, error } = await sb.from('can_ky_gui').update(patch).eq('id', id).select('id, trang_thai').single();
+    const { data, error } = await sb.from('can_ky_gui').update(patch).eq('id', id).select('id, ma, ten, trang_thai').single();
     if (error) return json(500, { error: 'ghi_that_bai' });
+
+    // Duyệt & hiện → báo IndexNow để công cụ tìm kiếm index trang căn mới ngay.
+    if (data.trang_thai === 'da_duyet') {
+      try { await pingIndexNow([canUrl(data.ma, data.ten), `${SITE}/can-ho`, `${SITE}/sitemap.xml`]); }
+      catch (e) { console.error('can-admin: IndexNow loi —', e.message); }
+    }
+
     return json(200, { ok: true, id: data.id, trang_thai: data.trang_thai, by: g.by });
   }
 
