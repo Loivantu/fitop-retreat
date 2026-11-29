@@ -8,6 +8,7 @@ const STATIC = [
   { loc: '/', priority: '1.0', changefreq: 'weekly' },
   { loc: '/villa', priority: '0.9', changefreq: 'weekly' },
   { loc: '/can-ho', priority: '0.9', changefreq: 'daily' },
+  { loc: '/blog', priority: '0.7', changefreq: 'weekly' },
   { loc: '/mau', priority: '0.6', changefreq: 'monthly' },
 ];
 
@@ -39,6 +40,25 @@ export default async () => {
     });
   } catch (e) {
     console.error('sitemap: loi doc can —', e.message); // vẫn trả sitemap trang tĩnh
+  }
+
+  // Bài blog — đọc manifest public/blog-posts.json (tự cập nhật khi thêm bài)
+  try {
+    const res = await fetch(`${SITE}/blog-posts.json`, { headers: { 'cache-control': 'no-cache' } });
+    if (res.ok) {
+      const j = await res.json();
+      (j.posts || []).forEach((p) => {
+        if (!p.slug) return;
+        urls.push({
+          loc: `${SITE}/blog/${p.slug}`,
+          lastmod: p.date || undefined,
+          changefreq: 'monthly',
+          priority: '0.6',
+        });
+      });
+    }
+  } catch (e) {
+    console.error('sitemap: loi doc blog —', e.message);
   }
 
   const xml =
