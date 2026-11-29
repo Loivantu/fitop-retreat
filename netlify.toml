@@ -67,6 +67,16 @@
   to = "/quan-ly-can.html"
   status = 200
 
+# --- Blog (danh sách + bài viết .html, URL sạch) ---
+[[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 200
+[[redirects]]
+  from = "/blog/:slug"
+  to = "/blog/:slug.html"
+  status = 200
+
 # Trang duyệt nội bộ: không cho lập chỉ mục, không nhúng khung.
 [[headers]]
   for = "/quan-ly-can*"
