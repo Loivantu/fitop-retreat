@@ -81,6 +81,8 @@ export default async (req) => {
   const html = `<!DOCTYPE html>
 <html lang="vi"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WRFRYW6S9B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WRFRYW6S9B');document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a||!a.href)return;if(/zalo\\.me|^tel:/i.test(a.href)){gtag('event','contact',{method:/^tel:/i.test(a.href)?'call':'zalo'});}},true);</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(descBase)}">
 <link rel="canonical" href="${canonical}">
