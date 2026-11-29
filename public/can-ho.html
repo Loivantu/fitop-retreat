@@ -75,6 +75,14 @@ footer a{color:var(--gold-lt)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 </style>
+<link rel="canonical" href="https://fitop.com.vn/can-ho">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Căn đang khai thác — FiTop Retreat">
+<meta property="og:description" content="Căn hộ, homestay, khách sạn, villa do FiTop Retreat quản lý & khai thác. Xem ảnh, giá và liên hệ FiTop.">
+<meta property="og:image" content="https://fitop.com.vn/logo-fitop.png">
+<meta property="og:url" content="https://fitop.com.vn/can-ho">
+<meta property="og:site_name" content="FiTop Retreat">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <nav class="nav"><div class="nav-in">
@@ -128,6 +136,8 @@ function fmtGia(r){
   return Number(r.gia).toLocaleString('vi-VN')+' '+(DV[r.gia_don_vi]||'');
 }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function slugify(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/g,''); }
+function canHref(r){ var s=slugify(r.ten); return '/can/'+String(r.ma||'').toLowerCase()+(s?'-'+s:''); }
 
 function render(list){
   grid.innerHTML='';
@@ -136,7 +146,7 @@ function render(list){
   countEl.textContent=list.length+' căn';
   list.forEach(function(r){
     var img=(r.anh&&r.anh[0])||'';
-    var c=document.createElement('div'); c.className='pcard';
+    var c=document.createElement('a'); c.className='pcard'; c.href=canHref(r);
     c.innerHTML=
       '<div class="pimg">'+(img?'<img loading="lazy" src="'+img+'" alt="'+esc(r.ten)+'">':'')+
         '<span class="badge">'+(LOAI_TEN[r.loai]||r.loai)+'</span>'+
@@ -148,7 +158,6 @@ function render(list){
         '<div class="meta">'+[r.so_phong?r.so_phong+' phòng':'',r.dien_tich?r.dien_tich+' m²':''].filter(Boolean).join(' · ')+'</div>'+
         '<div class="gia">'+fmtGia(r)+'</div>'+
       '</div>';
-    c.addEventListener('click',function(){ openModal(r); });
     grid.appendChild(c);
   });
 }

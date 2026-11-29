@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Khu vực nội bộ / API — không index
+Disallow: /admin
+Disallow: /quan-ly-can
+Disallow: /tailieu
+Disallow: /api/
+
+Sitemap: https://fitop.com.vn/sitemap.xml
