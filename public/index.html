@@ -1133,7 +1133,82 @@ function adviseHTML(){ var s=totalScore(); var r=rankOf(s); var w=weakestDim(); 
     '<p class="advz-msg">'+adviceMsg(s)+'</p>'+
     '<div class="advz-pkg"><div class="advz-tag">Gói phù hợp cho anh chị</div><h4>'+P.name+'</h4><p>'+P.desc+'</p>'+
     (w?'<p class="advz-svc advz-pkg-p">Việc cần làm trước — '+w.dim+': <b>'+DIMSVC[w.dim]+'</b></p>':'')+
-    '<p class="advz-price advz-pkg-p">'+P.price+'</p><div class="advz-cta"><button class="btn-sm" onclick="xinNhanXet()">Gửi điểm này cho chuyên gia FiTop</button>'+ctaHTML(P.cta)+'</div></div></div>'; }
+    '<p class="advz-price advz-pkg-p">'+P.price+'</p><div class="advz-cta"><button class="btn-sm" onclick="xinNhanXet()">Gửi điểm này cho chuyên gia FiTop</button><button class="btn-sm ghost" onclick="taiBaoCao()">Tải báo cáo</button>'+ctaHTML(P.cta)+'</div></div></div>'; }
+
+/* Bản báo cáo in ra được. Mọi con số tính tại máy khách từ phần đã chấm —
+   không gửi gì về máy chủ, giữ đúng cam kết bảo mật của trang. Mở một cửa sổ
+   mới rồi gọi hộp In; mọi trình duyệt hiện nay đều có sẵn lựa chọn Lưu thành
+   PDF trong hộp đó, nên không cần thư viện dựng PDF nào. */
+window.taiBaoCao=function(){
+  if(!active||answered()===0){return}
+  var st=null; for(var i=0;i<sites.length;i++){ if(sites[i].id===active) st=sites[i]; }
+  if(!st)return;
+  var s=totalScore(), r=rankOf(s), w=weakestDim(), bench=KITS[kit].bench;
+  var P=PKG[pickPkg(s)];
+  var d=new Date();
+  var ngay=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+  var esc=function(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+  var chieu=PILLARS.map(function(p,pi){ var sc=pillarScore(pi); var dn=KITS[kit].dims[pi];
+    var pct=sc.max?Math.round(sc.got/sc.max*100):0;
+    return '<tr><td>'+esc(dn)+'</td><td class="n">'+sc.got+' / '+sc.max+'</td><td class="n">'+pct+'%</td></tr>'; }).join('');
+  var fails=[];
+  PILLARS.forEach(function(p,pi){ p.items.forEach(function(it,ii){ if(ans[K(pi,ii)]==='n') fails.push({it:it,dim:KITS[kit].dims[pi]}); }); });
+  fails.sort(function(a,b){ return b.it.p-a.it.p; });
+  var rows=fails.length ? fails.map(function(f,i){
+      return '<tr><td class="n">'+(i+1)+'</td><td><b>'+esc(f.it.t)+'</b><br><span class="m">'+esc(f.it.m)+'</span></td><td>'+esc(f.dim)+'</td><td class="n">+'+f.it.p+'</td></tr>'; }).join('')
+    : '<tr><td colspan="4" class="m">Không có tiêu chí nào Không đạt.</td></tr>';
+  var ba=fails.slice(0,3).map(function(f){
+      return '<li><b>'+esc(f.it.t)+'</b> — '+esc(DIMSVC[f.dim]||f.dim)+' <span class="m">(+'+f.it.p+' điểm khi đạt)</span></li>'; }).join('');
+  if(!ba) ba='<li class="m">Chưa có tiêu chí Không đạt nào để xếp ưu tiên.</li>';
+  var soSanh = s>=bench
+    ? 'Trên mặt bằng ngành '+(s-bench)+' điểm'
+    : 'Dưới mặt bằng ngành '+(bench-s)+' điểm';
+  var H=''
+   +'<!doctype html><html lang="vi"><head><meta charset="utf-8">'
+   +'<title>Bao cao danh gia - '+esc(st.name)+'</title><style>'
+   +'@page{size:A4;margin:16mm}'
+   +'*{box-sizing:border-box}'
+   +'body{font:13px/1.6 Arial,Helvetica,sans-serif;color:#1A2430;margin:0}'
+   +'h1{font-size:21px;margin:0 0 2px}h2{font-size:14px;margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid #D8D3C6}'
+   +'.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0F2E22;padding-bottom:10px}'
+   +'.br{font-size:12px;color:#8A6D1C;font-weight:bold;letter-spacing:1px}'
+   +'.meta{font-size:12px;color:#5A6470;margin-top:4px}'
+   +'.box{display:flex;gap:14px;margin-top:16px}'
+   +'.kpi{border:1px solid #D8D3C6;border-radius:8px;padding:12px 16px;flex:1}'
+   +'.kpi b{display:block;font-size:30px;line-height:1.1;color:#0F2E22}'
+   +'.kpi span{font-size:11.5px;color:#5A6470}'
+   +'table{width:100%;border-collapse:collapse;font-size:12.5px}'
+   +'th{text-align:left;background:#F2F0EA;padding:7px 9px;border-bottom:1px solid #D8D3C6;font-size:11.5px}'
+   +'td{padding:7px 9px;border-bottom:1px solid #EAE6DC;vertical-align:top}'
+   +'td.n{text-align:right;white-space:nowrap}'
+   +'.m{color:#6B7580;font-size:11.5px}'
+   +'ol{margin:0;padding-left:18px}li{margin-bottom:6px}'
+   +'.note{margin-top:18px;background:#F6EFD9;border:1px solid #E3D5AC;border-radius:8px;padding:10px 13px;font-size:11.5px;color:#5C4A1E}'
+   +'.ft{margin-top:22px;padding-top:9px;border-top:1px solid #D8D3C6;font-size:11px;color:#6B7580}'
+   +'</style></head><body>'
+   +'<div class="hd"><div><p class="br">FiTOP RETREAT</p><h1>Báo cáo tự đánh giá vận hành</h1>'
+   +'<p class="meta">'+esc(st.name)+' · '+esc(KITS[kit].name)+(st.size?' · '+esc(st.size):'')+(st.loc?' · '+esc(st.loc):'')+'</p></div>'
+   +'<div class="meta" style="text-align:right">Ngày '+ngay+'<br>'+answered()+' / '+count()+' tiêu chí</div></div>'
+   +'<div class="box">'
+   +'<div class="kpi"><b>'+s+'<span style="font-size:15px;color:#6B7580"> /100</span></b><span>Điểm tổng</span></div>'
+   +'<div class="kpi"><b style="font-size:20px;padding-top:6px">'+esc(r.t)+'</b><span>Xếp loại</span></div>'
+   +'<div class="kpi"><b style="font-size:15px;padding-top:11px">'+esc(soSanh)+'</b><span>Mặt bằng '+esc(KITS[kit].name)+': '+bench+' điểm</span></div>'
+   +'</div>'
+   +'<h2>Điểm theo bốn chiều</h2><table><thead><tr><th>Chiều</th><th class="n">Điểm</th><th class="n">Tỷ lệ</th></tr></thead><tbody>'+chieu+'</tbody></table>'
+   +'<h2>Ba việc làm trước</h2><ol>'+ba+'</ol>'
+   +(w?'<p class="m" style="margin-top:8px">Chiều yếu nhất: <b>'+esc(w.dim)+'</b> ('+w.pct+'%) — hướng xử lý: '+esc(DIMSVC[w.dim]||'')+'</p>':'')
+   +'<h2>Toàn bộ tiêu chí Không đạt ('+fails.length+')</h2>'
+   +'<table><thead><tr><th class="n">#</th><th>Tiêu chí</th><th>Chiều</th><th class="n">Điểm</th></tr></thead><tbody>'+rows+'</tbody></table>'
+   +'<div class="note"><b>Đây là bản tự đánh giá.</b> Số liệu do chính anh/chị chấm trên công cụ của FiTop, không phải kết quả đánh giá tại chỗ. '
+   +'Một buổi đánh giá trực tiếp sẽ đối chiếu lại từng tiêu chí và thường cho kết quả khác với bản tự chấm. '
+   +'Bản này không đưa ra cam kết nào về doanh thu hay lợi nhuận.</div>'
+   +'<div class="ft">CÔNG TY TNHH TƯ VẤN &amp; DỊCH VỤ FITOP · MST 0317740194 · fitop.com.vn · Zalo OA zalo.me/645264228537648840</div>'
+   +'</body></html>';
+  var win=window.open('','_blank');
+  if(!win){ var fn=document.getElementById('footnote'); if(fn) fn.innerHTML='Trình duyệt đang chặn cửa sổ mới. Cho phép cửa sổ bật lên cho fitop.com.vn rồi bấm <strong>Tải báo cáo</strong> lại.'; return; }
+  win.document.open(); win.document.write(H); win.document.close();
+  setTimeout(function(){ try{ win.focus(); win.print(); }catch(e){} }, 400);
+};
 
 /* Điểm tự chấm nằm trên máy khách, không gửi về máy chủ — đúng như chính sách
    bảo mật của trang. Nút này KHÔNG gửi gì cả: nó chỉ điền sẵn điểm vào ô ghi
