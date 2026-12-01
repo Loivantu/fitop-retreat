@@ -6,6 +6,7 @@
 // chủ nhà) vì đây là màn hình nội bộ. Ghi bằng service_role.
 import { admin, json } from './_lib/supabase.js';
 import { requireAdmin } from './_lib/adminauth.js';
+import { ghiNhatKy } from './_lib/nhatky.js';
 import { SITE, canUrl, pingIndexNow } from './_lib/seo.js';
 
 const BUCKET = 'can-anh';
@@ -49,8 +50,22 @@ export default async (req) => {
     const patch = { trang_thai: tt, ghi_chu_duyet: String(b.ghi_chu_duyet || '').slice(0, 500) || null };
     if (tt === 'da_duyet' || tt === 'tu_choi') patch.duyet_at = new Date().toISOString();
 
+    // Đọc trạng thái cũ trước khi ghi đè — nhật ký cần biết đổi TỪ gì sang gì,
+    // chứ chỉ biết trạng thái mới thì không truy ngược được.
+    const { data: cu } = await sb.from('can_ky_gui')
+      .select('trang_thai, ghi_chu_duyet').eq('id', id).maybeSingle();
+
     const { data, error } = await sb.from('can_ky_gui').update(patch).eq('id', id).select('id, ma, ten, trang_thai').single();
     if (error) return json(500, { error: 'ghi_that_bai' });
+
+    await ghiNhatKy(sb, g, {
+      hanh_dong: 'duyet_can',
+      bang: 'can_ky_gui',
+      doi_tuong: data.id,
+      truoc: cu ? { trang_thai: cu.trang_thai } : null,
+      sau: { trang_thai: data.trang_thai, ghi_chu_duyet: patch.ghi_chu_duyet },
+      chi_tiet: { ma: data.ma, ten: data.ten },
+    });
 
     // Duyệt & hiện → báo IndexNow để công cụ tìm kiếm index trang căn mới ngay.
     if (data.trang_thai === 'da_duyet') {

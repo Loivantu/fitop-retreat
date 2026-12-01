@@ -15,6 +15,7 @@
 // Chỉ quản trị đọc được — cùng cách bảo vệ như /api/stats.
 import { admin, json } from './_lib/supabase.js';
 import { requireAdmin } from './_lib/adminauth.js';
+import { ghiNhatKy } from './_lib/nhatky.js';
 
 const BUOC = ['moi', 'da_lien_he', 'hen_danh_gia', 'da_bao_gia', 'chot', 'mat'];
 
@@ -190,7 +191,28 @@ export default async (req) => {
     let body;
     try { body = await req.json(); }
     catch { return json(400, { error: 'invalid_json' }); }
-    return ghi(sb, body, me.email || 'admin');
+
+    const res = await ghi(sb, body, me.email || 'admin');
+
+    // Chỉ ghi nhật ký khi việc đã thành công. Ghi nội dung ghi chú vào nhật ký
+    // là thừa — nó đã nằm trong lead_notes rồi, và chép hai nơi thì sau này
+    // sửa một nơi là lệch.
+    if (res.status === 200) {
+      let out = null;
+      try { out = await res.clone().json(); } catch { /* không đọc được thì thôi */ }
+      await ghiNhatKy(sb, me, {
+        hanh_dong: String(body.viec || '').slice(0, 60) || 'crm',
+        bang: 'leads',
+        doi_tuong: (out && out.id) || body.id || null,
+        sau: {
+          viec: body.viec || null,
+          stage: body.stage || null,
+          lost_reason: body.lost_reason || null,
+          next_action_at: body.next_action_at || null,
+        },
+      });
+    }
+    return res;
   }
 
   return json(405, { error: 'method_not_allowed' });

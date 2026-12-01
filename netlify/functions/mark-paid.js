@@ -6,6 +6,7 @@
 // Supabase, tự ghi hoa hồng cho CTV nếu đơn có mã CTV.
 import { admin, json } from './_lib/supabase.js';
 import { requireAdmin } from './_lib/adminauth.js';
+import { ghiNhatKy } from './_lib/nhatky.js';
 import { pushOrderToHubspot } from './_lib/hubspot.js';
 import { mailXacNhanDon } from './_lib/mail.js';
 import { ghiQuyen } from './_lib/quyen.js';
@@ -53,6 +54,18 @@ export default async (req) => {
     matched_order: oid,
     result: 'matched',
     raw_payload: { by: me.email, order_id: oid, amount },
+  });
+
+  // Nhật ký quản trị: đây là thao tác đụng tới tiền, phải truy được về sau.
+  // payment_events đã ghi một bản cho việc đối soát; bản này nằm trong nhật ký
+  // chung để chỉ cần mở một chỗ là thấy hết mọi thao tác của người quản trị.
+  await ghiNhatKy(sb, me, {
+    hanh_dong: 'xac_nhan_thanh_toan',
+    bang: 'orders',
+    doi_tuong: oid,
+    truoc: { status: order.status, total: order.total },
+    sau: { status: 'paid', paid_amount: amount, provider: 'manual' },
+    chi_tiet: { package: order.package, ctv_code: order.ctv_code || null },
   });
 
   // Báo sang CRM: lead này đã thành khách trả tiền
