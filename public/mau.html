@@ -34,7 +34,7 @@ button{font-family:inherit;cursor:pointer}
 .logo img{width:28px;border-radius:6px;background:#fff;padding:2px}
 
 .hd{padding:44px 0 26px}
-.hd h1{font-family:'Lora',serif;font-size:33px;font-weight:500;letter-spacing:-.015em;line-height:1.2}
+.hd h1,.hd .nhu-h1{font-family:'Lora',serif;font-size:33px;font-weight:500;letter-spacing:-.015em;line-height:1.2}
 .hd p{color:var(--ink-2);margin-top:11px;max-width:58ch}
 .hd p.gach{margin-top:13px;font-size:14px;font-weight:500;color:#7A5B12}
 
@@ -92,7 +92,7 @@ input[type=email]:focus{outline:2px solid var(--gold);outline-offset:1px;border-
 
 .an{display:none}
 @media(max-width:560px){
-  .hd h1{font-size:27px}
+  .hd h1,.hd .nhu-h1{font-size:27px}
   .bo-luoi{grid-template-columns:1fr}
 }
 </style>
@@ -150,7 +150,10 @@ input[type=email]:focus{outline:2px solid var(--gold);outline-offset:1px;border-
 
 <!-- ======================= MÀN ĐÃ GỬI ======================= -->
 <section id="man-xong" class="wrap an">
-  <div class="hd"><h1>Đã gửi</h1></div>
+  <!-- h2 chứ không phải h1: mỗi trang chỉ nên có đúng một h1, và h1 của trang
+       này là "Nhận một quy trình thật, miễn phí" ở màn đầu. Màn này chỉ hiện
+       sau khi gửi xong nhưng vẫn nằm trong mã nguồn, nên Google vẫn đếm. -->
+  <div class="hd"><h2 class="nhu-h1">Đã gửi</h2></div>
   <div class="card xong">
     <h2 id="xong-ten"></h2>
     <p id="xong-mo"></p>
