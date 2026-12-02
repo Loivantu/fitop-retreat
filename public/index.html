@@ -461,7 +461,9 @@ html{scroll-padding-top:74px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://fitop.com.vn/#org","name":"FiTop Retreat","legalName":"CÔNG TY TNHH TƯ VẤN & DỊCH VỤ FITOP","url":"https://fitop.com.vn/","logo":"https://fitop.com.vn/logo-fitop.png","telephone":"+84937116819","email":"info@fitop.com.vn","taxID":"0317740194","sameAs":["https://zalo.me/0937116819"]},
+{"@type":"Organization","@id":"https://fitop.com.vn/#org","name":"FiTop Retreat","legalName":"CÔNG TY TNHH TƯ VẤN & DỊCH VỤ FITOP","url":"https://fitop.com.vn/","logo":"https://fitop.com.vn/logo-fitop.png","telephone":"+84937116819","email":"info@fitop.com.vn","taxID":"0317740194","sameAs":["https://zalo.me/0937116819","https://zalo.me/645264228537648840"]},
+{"@type":"WebSite","@id":"https://fitop.com.vn/#website","url":"https://fitop.com.vn/","name":"FiTop Retreat","inLanguage":"vi-VN","publisher":{"@id":"https://fitop.com.vn/#org"}},
+{"@type":"FAQPage","@id":"https://fitop.com.vn/#faq","isPartOf":{"@id":"https://fitop.com.vn/#website"},"mainEntity":[{"@type":"Question","name":"FiTop Retreat làm gì?","acceptedAnswer":{"@type":"Answer","text":"FiTop Retreat đo sức khoẻ vận hành của cơ sở nghỉ dưỡng, F&B và spa theo bốn chiều, chỉ ra việc cần làm trước, rồi triển khai những phần cần chuyên môn. Công cụ tự đánh giá trên website miễn phí và không cần đăng ký."}},{"@type":"Question","name":"Buổi đánh giá tại chỗ đầu tiên có mất phí không?","acceptedAnswer":{"@type":"Answer","text":"Buổi đầu tiên miễn phí. Chuyên gia FiTop xuống cơ sở, đối chiếu lại từng tiêu chí với thực tế rồi trả lại kết quả; bản tự chấm trên website thường lệch so với đánh giá tại chỗ."}},{"@type":"Question","name":"Bộ tài liệu vận hành của FiTop gồm những gì?","acceptedAnswer":{"@type":"Answer","text":"66 tài liệu chia theo sáu bộ phận: Lễ tân và Buồng phòng 18 quy trình, Nhà hàng và Bếp 16 quy trình, Kinh doanh và Marketing 9 tài liệu, Nhân sự và Đào tạo 8 tài liệu, Tài chính và Kiểm soát 7 quy trình, An toàn và Pháp lý 8 tài liệu, kèm hai biểu mẫu Excel điền được ngay. Xem thử một tài liệu thật miễn phí tại fitop.com.vn/mau."}},{"@type":"Question","name":"FiTop có nhận vận hành thay chủ nhà không?","acceptedAnswer":{"@type":"Answer","text":"Có. Dịch vụ Quản lý và bán phòng nhận villa, homestay, nhà nguyên căn và căn hộ dịch vụ: vận hành A–Z, bán đa kênh OTA, phí tính trên doanh thu thực, toàn bộ tiền phòng về tài khoản chính chủ."}},{"@type":"Question","name":"Nhà di động CoolHome Zen có phải do FiTop sản xuất không?","acceptedAnswer":{"@type":"Answer","text":"Không. Nhà sản xuất là Công ty Cổ phần Đầu tư Quốc tế Coolhome. FiTop Retreat là đơn vị giới thiệu và tư vấn phương án khai thác; hợp đồng mua bán, lắp đặt và bảo hành do nhà sản xuất thực hiện và chịu trách nhiệm."}}]},
 {"@type":"LocalBusiness","@id":"https://fitop.com.vn/#localbusiness","name":"FiTop Retreat","image":"https://fitop.com.vn/logo-fitop.png","url":"https://fitop.com.vn/","telephone":"+84937116819","priceRange":"$$","parentOrganization":{"@id":"https://fitop.com.vn/#org"},"address":{"@type":"PostalAddress","streetAddress":"Lầu 5, số 15 Trần Khắc Chân","addressLocality":"Phường Tân Định","addressRegion":"Thành phố Hồ Chí Minh","addressCountry":"VN"}}
 ]}
 </script>
@@ -765,6 +767,39 @@ html{scroll-padding-top:74px}
     <div class="fg"><label for="ghichu">Điểm tự đánh giá / ghi chú (không bắt buộc)</label><input type="text" id="ghichu" name="ghi_chu" placeholder="VD: 68 điểm, yếu phần tài chính"></div><button type="submit" class="btn btn-gold" id="btnDat">Đặt lịch</button><p class="fnote">Bấm Đặt lịch là anh chị đồng ý cho FiTop liên hệ theo <a href="#baomat" style="color:#E3C77A">chính sách bảo mật</a>. FiTop gọi lại trong 24 giờ làm việc.</p>
   </form><div class="fok" id="ok"><h3>Đã nhận lịch</h3><p>FiTop sẽ gọi lại trong 24 giờ làm việc. Cần gấp: <a href="https://zalo.me/645264228537648840" target="_blank" rel="noopener" style="color:#E3C77A">nhắn Zalo</a>.</p></div></div>
 </div></div></section>
+
+<!-- ======================= CÂU HỎI THƯỜNG GẶP =======================
+     Khối này phải HIỆN trên trang, không được giấu: Google chỉ nhận FAQPage
+     khi câu hỏi và câu trả lời thật sự nhìn thấy được. Nội dung khớp từng chữ
+     với khối FAQPage trong JSON-LD ở thẻ head — lệch là schema bị bỏ qua. -->
+<section class="sec" id="faq" style="padding:48px 0"><div class="wrap">
+  <div class="sec-head" style="max-width:760px">
+    <p class="sec-tag">Câu hỏi thường gặp</p>
+    <h2>Những câu anh chị hay hỏi nhất</h2>
+  </div>
+  <div style="max-width:760px;display:grid;gap:22px">
+    <div>
+      <h3 style="font-size:17.5px;margin-bottom:7px">FiTop Retreat làm gì?</h3>
+      <p style="font-size:15px;color:var(--ink-2);line-height:1.7">FiTop Retreat đo sức khoẻ vận hành của cơ sở nghỉ dưỡng, F&amp;B và spa theo bốn chiều, chỉ ra việc cần làm trước, rồi triển khai những phần cần chuyên môn. Công cụ tự đánh giá trên website miễn phí và không cần đăng ký.</p>
+    </div>
+    <div>
+      <h3 style="font-size:17.5px;margin-bottom:7px">Buổi đánh giá tại chỗ đầu tiên có mất phí không?</h3>
+      <p style="font-size:15px;color:var(--ink-2);line-height:1.7">Buổi đầu tiên miễn phí. Chuyên gia FiTop xuống cơ sở, đối chiếu lại từng tiêu chí với thực tế rồi trả lại kết quả; bản tự chấm trên website thường lệch so với đánh giá tại chỗ.</p>
+    </div>
+    <div>
+      <h3 style="font-size:17.5px;margin-bottom:7px">Bộ tài liệu vận hành của FiTop gồm những gì?</h3>
+      <p style="font-size:15px;color:var(--ink-2);line-height:1.7">66 tài liệu chia theo sáu bộ phận: Lễ tân và Buồng phòng 18 quy trình, Nhà hàng và Bếp 16 quy trình, Kinh doanh và Marketing 9 tài liệu, Nhân sự và Đào tạo 8 tài liệu, Tài chính và Kiểm soát 7 quy trình, An toàn và Pháp lý 8 tài liệu, kèm hai biểu mẫu Excel điền được ngay. Xem thử một tài liệu thật miễn phí tại <a href="/mau">fitop.com.vn/mau</a>.</p>
+    </div>
+    <div>
+      <h3 style="font-size:17.5px;margin-bottom:7px">FiTop có nhận vận hành thay chủ nhà không?</h3>
+      <p style="font-size:15px;color:var(--ink-2);line-height:1.7">Có. Dịch vụ <a href="/villa">Quản lý và bán phòng</a> nhận villa, homestay, nhà nguyên căn và căn hộ dịch vụ: vận hành A–Z, bán đa kênh OTA, phí tính trên doanh thu thực, toàn bộ tiền phòng về tài khoản chính chủ.</p>
+    </div>
+    <div>
+      <h3 style="font-size:17.5px;margin-bottom:7px">Nhà di động CoolHome Zen có phải do FiTop sản xuất không?</h3>
+      <p style="font-size:15px;color:var(--ink-2);line-height:1.7">Không. Nhà sản xuất là Công ty Cổ phần Đầu tư Quốc tế Coolhome. FiTop Retreat là đơn vị giới thiệu và tư vấn phương án khai thác; hợp đồng mua bán, lắp đặt và bảo hành do nhà sản xuất thực hiện và chịu trách nhiệm.</p>
+    </div>
+  </div>
+</div></section>
 
 <section class="sec sec-sand" id="baomat" style="padding:44px 0"><div class="wrap">
   <div class="sec-head" style="max-width:760px"><p class="sec-tag">Chính sách bảo mật</p><h2 style="font-size:24px">Dữ liệu của anh chị được dùng như thế nào</h2></div>

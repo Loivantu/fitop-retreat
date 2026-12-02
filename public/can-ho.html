@@ -93,6 +93,7 @@ footer a{color:var(--gold-lt)}
      Khi nào trang được dựng sẵn kèm danh sách thì mới thêm ItemList. -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"CollectionPage","@id":"https://fitop.com.vn/can-ho#page","url":"https://fitop.com.vn/can-ho","name":"Căn đang khai thác — FiTop Retreat","inLanguage":"vi-VN","description":"Căn hộ, homestay, khách sạn, villa do FiTop Retreat quản lý và khai thác.","isPartOf":{"@id":"https://fitop.com.vn/#website"},"about":{"@type":"Service","name":"Quản lý và bán phòng lưu trú","provider":{"@type":"Organization","name":"FiTop Retreat","url":"https://fitop.com.vn/"}}},
+{"@type":"FAQPage","@id":"https://fitop.com.vn/can-ho#faq","isPartOf":{"@id":"https://fitop.com.vn/#website"},"mainEntity":[{"@type":"Question","name":"Vì sao trang chi tiết căn không ghi địa chỉ cụ thể?","acceptedAnswer":{"@type":"Answer","text":"Địa chỉ chi tiết và thông tin liên hệ của chủ nhà là dữ liệu cá nhân của người ký gửi, nên FiTop chỉ công khai khu vực. Khách quan tâm liên hệ FiTop, địa chỉ được cung cấp khi đã chốt lịch."}},{"@type":"Question","name":"Giá hiển thị đã là giá cuối chưa?","acceptedAnswer":{"@type":"Answer","text":"Giá hiển thị là mức chủ nhà đưa ra theo đơn vị ghi kèm từng căn — theo đêm, theo tháng, hoặc giá bán. Giá thực tế thay đổi theo thời điểm, số khách và thời gian thuê; xác nhận lại với FiTop trước khi đặt cọc."}},{"@type":"Question","name":"FiTop có phải chủ sở hữu những căn này không?","acceptedAnswer":{"@type":"Answer","text":"Không. Các căn thuộc sở hữu của chủ nhà đã ký gửi. FiTop Retreat là đơn vị quản lý và bán phòng theo thoả thuận với chủ nhà, không phải bên sở hữu tài sản."}}]},
 {"@type":"BreadcrumbList","itemListElement":[
 {"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://fitop.com.vn/"},
 {"@type":"ListItem","position":2,"name":"Căn đang khai thác","item":"https://fitop.com.vn/can-ho"}]}
@@ -128,6 +129,44 @@ footer a{color:var(--gold-lt)}
   <div class="count" id="count">Đang tải…</div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" style="display:none">Chưa có căn nào phù hợp. <a href="/dang-ky-can" style="color:var(--gold-dk);font-weight:600">Ký gửi căn của bạn →</a></div>
+
+  <!-- Nội dung tĩnh, nằm thẳng trong mã nguồn. Trước đây trang này chỉ có 353 từ
+       và KHÔNG có tiêu đề H2/H3 nào: danh sách căn nạp bằng JavaScript nên với
+       trình thu thập không chạy JavaScript (ChatGPT, Perplexity, Claude) đây là
+       trang trắng. Phần dưới đứng độc lập với số lượng căn — còn 0 căn vẫn đọc
+       được, vẫn trả lời được câu hỏi của người tìm. -->
+  <section style="margin-top:46px;max-width:760px;display:grid;gap:30px">
+    <div>
+      <h2 style="font-size:22px;margin-bottom:10px">Căn trong danh mục này được chọn thế nào</h2>
+      <p style="color:var(--ink-2);line-height:1.75">Chủ nhà tự ký gửi căn qua biểu mẫu trên website. FiTop Retreat rà từng hồ sơ trước khi cho hiện công khai: kiểm thông tin căn, ảnh thật, khu vực và mức giá chủ nhà đưa ra. Căn chưa qua bước duyệt không xuất hiện trong danh mục này.</p>
+    </div>
+    <div>
+      <h2 style="font-size:22px;margin-bottom:10px">Muốn thuê một căn thì liên hệ ai</h2>
+      <p style="color:var(--ink-2);line-height:1.75">Liên hệ thẳng FiTop Retreat, không liên hệ chủ nhà. Trang chi tiết từng căn cố ý không công khai địa chỉ cụ thể và không công khai số điện thoại chủ nhà — đó là dữ liệu cá nhân của người ký gửi. FiTop nhận yêu cầu, kiểm lịch trống rồi sắp xếp.</p>
+    </div>
+    <div>
+      <h2 style="font-size:22px;margin-bottom:10px">Chủ nhà muốn đưa căn vào danh mục</h2>
+      <p style="color:var(--ink-2);line-height:1.75">Gửi hồ sơ qua trang <a href="/dang-ky-can" style="color:var(--gold-dk);font-weight:600">Ký gửi căn</a>. FiTop vận hành A–Z và bán phòng đa kênh OTA; phí tính trên doanh thu thực, toàn bộ tiền phòng vào tài khoản chính chủ. Chi tiết cách làm ở trang <a href="/villa" style="color:var(--gold-dk);font-weight:600">Quản lý &amp; bán phòng</a>.</p>
+    </div>
+
+    <div>
+      <h2 style="font-size:22px;margin-bottom:16px">Câu hỏi thường gặp</h2>
+      <div style="display:grid;gap:20px">
+        <div>
+          <h3 style="font-size:17px;margin-bottom:6px">Vì sao trang chi tiết căn không ghi địa chỉ cụ thể?</h3>
+          <p style="color:var(--ink-2);line-height:1.75">Địa chỉ chi tiết và thông tin liên hệ của chủ nhà là dữ liệu cá nhân của người ký gửi, nên FiTop chỉ công khai khu vực. Khách quan tâm liên hệ FiTop, địa chỉ được cung cấp khi đã chốt lịch.</p>
+        </div>
+        <div>
+          <h3 style="font-size:17px;margin-bottom:6px">Giá hiển thị đã là giá cuối chưa?</h3>
+          <p style="color:var(--ink-2);line-height:1.75">Giá hiển thị là mức chủ nhà đưa ra theo đơn vị ghi kèm từng căn — theo đêm, theo tháng, hoặc giá bán. Giá thực tế thay đổi theo thời điểm, số khách và thời gian thuê; xác nhận lại với FiTop trước khi đặt cọc.</p>
+        </div>
+        <div>
+          <h3 style="font-size:17px;margin-bottom:6px">FiTop có phải chủ sở hữu những căn này không?</h3>
+          <p style="color:var(--ink-2);line-height:1.75">Không. Các căn thuộc sở hữu của chủ nhà đã ký gửi. FiTop Retreat là đơn vị quản lý và bán phòng theo thoả thuận với chủ nhà, không phải bên sở hữu tài sản.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </div></main>
 
 <div class="ov" id="ov">

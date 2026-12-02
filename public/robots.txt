@@ -1,7 +1,83 @@
+# robots.txt — fitop.com.vn
+#
+# BẪY phải biết trước khi sửa file này: khi đã nêu đích danh một trình thu thập,
+# nó CHỈ đọc khối của riêng nó và BỎ QUA hoàn toàn khối "User-agent: *".
+# Nghĩa là mỗi khối bên dưới phải chép lại đủ danh sách Disallow, nếu không thì
+# việc nêu tên chúng ra lại vô tình mở toang /admin, /quan-ly-can và /api/.
+# Sửa khu vực nội bộ ở một khối thì phải sửa ở tất cả các khối.
+
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /quan-ly-can
+Disallow: /tailieu
+Disallow: /api/
 
-# Khu vực nội bộ / API — không index
+# ------------------------------------------------------------------
+# Trình thu thập của các công cụ AI — CHO PHÉP, theo quyết định ngày
+# 02/12/2026: FiTop bán uy tín chuyên môn, nên được trích dẫn trong câu
+# trả lời của AI là kênh đáng giá. Phạm vi chặn giữ y như trên.
+#
+# Tên các trình thu thập này thay đổi theo thời gian; nên rà lại mỗi quý.
+# ------------------------------------------------------------------
+
+# OpenAI — ChatGPT
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /quan-ly-can
+Disallow: /tailieu
+Disallow: /api/
+
+# Anthropic — Claude
+User-agent: ClaudeBot
+User-agent: Claude-User
+Allow: /
+Disallow: /admin
+Disallow: /quan-ly-can
+Disallow: /tailieu
+Disallow: /api/
+
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /quan-ly-can
+Disallow: /tailieu
+Disallow: /api/
+
+# Google — phần dùng cho Gemini và AI Overviews
+# (Google-Extended chỉ điều khiển việc dùng nội dung cho AI,
+#  không ảnh hưởng tới thứ hạng tìm kiếm thường)
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /quan-ly-can
+Disallow: /tailieu
+Disallow: /api/
+
+# Common Crawl — kho dữ liệu nhiều mô hình lấy từ đó
+User-agent: CCBot
+Allow: /
+Disallow: /admin
+Disallow: /quan-ly-can
+Disallow: /tailieu
+Disallow: /api/
+
+# Apple Intelligence
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+Disallow: /quan-ly-can
+Disallow: /tailieu
+Disallow: /api/
+
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
 Disallow: /admin
 Disallow: /quan-ly-can
 Disallow: /tailieu

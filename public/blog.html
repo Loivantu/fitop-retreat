@@ -17,11 +17,11 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e
 <meta property="og:image" content="https://fitop.com.vn/logo-fitop.png">
 <meta property="og:url" content="https://fitop.com.vn/blog">
 <meta property="og:site_name" content="FiTop Retreat">
-<!-- Blog + BreadcrumbList. Không khai danh sách bài ở đây: bài nạp bằng
-     JavaScript từ /blog-posts.json sau khi trang mở, nên mã nguồn trang không
-     chứa bài nào. Mỗi bài tự khai Article trên trang của chính nó. -->
+<!-- Blog + BreadcrumbList. Danh sách bài đã nằm trong mã nguồn nên khai được ItemList.
+     Mỗi bài vẫn tự khai BlogPosting trên trang của chính nó. -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"Blog","@id":"https://fitop.com.vn/blog#blog","url":"https://fitop.com.vn/blog","name":"Blog FiTop Retreat","inLanguage":"vi-VN","description":"Kiến thức vận hành cơ sở lưu trú, F&B và spa: quy trình, kiểm soát, pháp lý và khai thác doanh thu.","publisher":{"@type":"Organization","name":"FiTop Retreat","url":"https://fitop.com.vn/","logo":{"@type":"ImageObject","url":"https://fitop.com.vn/logo-fitop.png"}}},
+{"@type":"ItemList","@id":"https://fitop.com.vn/blog#danhsach","name":"Bài viết trên blog FiTop Retreat","numberOfItems":1,"itemListOrder":"https://schema.org/ItemListOrderDescending","itemListElement":[{"@type":"ListItem","position":1,"url":"https://fitop.com.vn/blog/tu-quan-ly-hay-thue-van-hanh-homestay","name":"Tự Quản Lý Hay Thuê Đơn Vị Vận Hành Homestay? So Sánh Chi Tiết 2026"}]},
 {"@type":"BreadcrumbList","itemListElement":[
 {"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://fitop.com.vn/"},
 {"@type":"ListItem","position":2,"name":"Blog","item":"https://fitop.com.vn/blog"}]}
@@ -72,7 +72,15 @@ footer{background:#0F1722;color:#9AA4AE;padding:28px 0;font-size:13px;text-align
 </div></header>
 
 <main class="main"><div class="wrap">
-  <div class="list" id="list"><div class="empty">Đang tải bài viết…</div></div>
+  <!-- Danh sách bài đổ sẵn vào mã nguồn, không chờ JavaScript.
+       Lý do: trình thu thập của ChatGPT, Perplexity, Claude phần lớn không
+       chạy JavaScript — trước đây trang này chỉ có 119 từ trong mã nguồn nên
+       với chúng là trang trắng. Đoạn script cuối trang vẫn giữ: nếu
+       blog-posts.json có bài mới hơn thì nó vẽ đè lên, còn không thì nội dung
+       dưới đây đứng nguyên. Thêm bài nhớ cập nhật CẢ HAI chỗ trong cùng lần. -->
+  <div class="list" id="list">
+    <a class="post" href="/blog/tu-quan-ly-hay-thue-van-hanh-homestay"><span class="cat">Kinh doanh lưu trú</span><h2>Tự Quản Lý Hay Thuê Đơn Vị Vận Hành Homestay? So Sánh Chi Tiết 2026</h2><p>So sánh chi phí, dòng tiền, rủi ro giữa tự quản lý và thuê đơn vị vận hành homestay, cùng 4 tiêu chí chọn đơn vị uy tín cho chủ nhà.</p><div class="m">29/11/2026<span class="r">· 6 phút đọc →</span></div></a>
+  </div>
 </div></main>
 
 <footer><div class="wrap">FiTop Retreat · Quản lý &amp; bán phòng villa / homestay / căn hộ · <a href="https://zalo.me/0937116819" target="_blank" rel="noopener">Zalo 0937 116 819</a> · <a href="/villa">Dịch vụ</a></div></footer>
@@ -82,7 +90,7 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function fmtDate(d){try{var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}catch(e){return d;}}
 fetch('/blog-posts.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   var posts=(j&&j.posts)||[]; var el=document.getElementById('list');
-  if(!posts.length){el.innerHTML='<div class="empty">Chưa có bài viết.</div>';return;}
+  if(!posts.length){return;} // giữ nguyên danh sách đã có sẵn trong mã nguồn
   el.innerHTML='';
   posts.forEach(function(p){
     var a=document.createElement('a'); a.className='post'; a.href='/blog/'+p.slug;
@@ -92,7 +100,7 @@ fetch('/blog-posts.json',{cache:'no-store'}).then(function(r){return r.json();})
       '<div class="m">'+fmtDate(p.date||'')+(p.readingMinutes?'<span class="r">· '+p.readingMinutes+' phút đọc →</span>':'')+'</div>';
     el.appendChild(a);
   });
-}).catch(function(){document.getElementById('list').innerHTML='<div class="empty">Không tải được danh sách bài viết.</div>';});
+}).catch(function(){ /* đọc hỏng thì để nguyên danh sách tĩnh, đừng xoá đi */ });
 </script>
 </body>
 </html>
