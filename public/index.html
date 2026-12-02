@@ -357,7 +357,13 @@ button{font-family:inherit}
 .nav-auth{border-radius:8px}
 .nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:9px;margin-left:auto}
 .nav-burger span{display:block;width:22px;height:2px;background:#C4CCD6;border-radius:2px;transition:.25s}
-.nav-scrim{position:fixed;inset:0;background:rgba(8,12,18,.55);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .25s;z-index:65}
+/* z-index 55 chứ không phải 65. Lý do: .nav có backdrop-filter nên nó tạo ra
+   một tầng xếp lớp riêng; ngăn kéo menu nằm BÊN TRONG .nav nên z-index:66 của
+   nó chỉ có giá trị bên trong tầng đó, ra ngoài nó vẫn tính là 60 của .nav.
+   Để lớp phủ ở 65 thì lớp phủ đè lên chính ngăn kéo: chữ bị mờ vì blur, và
+   mọi cú chạm vào mục menu rơi trúng lớp phủ nên chỉ đóng menu chứ không đi
+   tới đâu. Hạ xuống 55 là nằm dưới .nav, ngăn kéo lại nhận được cú chạm. */
+.nav-scrim{position:fixed;inset:0;background:rgba(8,12,18,.55);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .25s;z-index:55}
 .nav-scrim.open{opacity:1;visibility:visible}
 .drawer-extra{display:none}
 /* HERO refine + motion */
@@ -446,6 +452,9 @@ html{scroll-padding-top:74px}
   .drawer-extra .lang-b.on{border-color:var(--gold);color:var(--gold-lt)}
   .drawer-extra .btn{width:100%}
   body.drawer-open{overflow:hidden}
+  /* Hai nút nổi Chat Zalo và Gọi chuyên gia ở z-index 80, cao hơn ngăn kéo,
+     nên khi mở menu chúng đè lên hai mục cuối. Mở menu thì giấu chúng đi. */
+  body.drawer-open .fab{display:none}
 }
 @media(max-width:720px){.hero{padding:66px 0 50px}.hero h1{font-size:31px}}
 @media(prefers-reduced-motion:reduce){.reveal,.hero-g>div>*,.hcard{opacity:1!important;transform:none!important;animation:none!important}.hero::before{animation:none!important}}
@@ -1335,6 +1344,11 @@ Object.assign(I18N_T, {
   onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
   window.toggleDrawer=function(){ var l=document.getElementById('navlinks'),s=document.getElementById('scrim'); var open=l.classList.toggle('open'); if(s)s.classList.toggle('open',open); document.body.classList.toggle('drawer-open',open); };
   window.closeDrawer=function(){ var l=document.getElementById('navlinks'),s=document.getElementById('scrim'); if(l)l.classList.remove('open'); if(s)s.classList.remove('open'); document.body.classList.remove('drawer-open'); };
+  /* Chạm một mục trong menu thì đóng menu lại. Không có đoạn này thì trên điện
+     thoại trang cuộn tới đúng chỗ nhưng ngăn kéo vẫn che mất nội dung vừa tới.
+     Chỉ đóng khi chạm vào thẻ <a>, không đóng khi chạm nút xổ Thư viện / Khác. */
+  (function(){ var l=document.getElementById('navlinks'); if(!l)return;
+    l.addEventListener('click',function(e){ if(e.target.closest('a')) closeDrawer(); }); })();
   window.toggleLang=function(){ var e=document.getElementById('navlang'); if(e)e.classList.toggle('open'); };
   window.closeLang=function(){ var e=document.getElementById('navlang'); if(e)e.classList.remove('open'); };
   window.toggleDD=function(btn){ if(btn&&btn.parentNode)btn.parentNode.classList.toggle('open'); };
