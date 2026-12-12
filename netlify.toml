@@ -67,6 +67,12 @@
   to = "/quan-ly-can.html"
   status = 200
 
+# --- Dịch vụ Setup F&B: /dich-vu-setup-fnb phục vụ dich-vu-setup-fnb.html ---
+[[redirects]]
+  from = "/dich-vu-setup-fnb"
+  to = "/dich-vu-setup-fnb.html"
+  status = 200
+
 # --- Blog (danh sách + bài viết .html, URL sạch) ---
 [[redirects]]
   from = "/blog"
