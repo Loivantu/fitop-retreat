@@ -48,6 +48,15 @@ h1,h2,h3,.serif{font-family:'Lora',serif;letter-spacing:-.015em}
 .lang-sw button{background:none;border:none;color:#B9C2CC;font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:5px;font-family:inherit}
 .lang-sw button.on{background:var(--gold);color:#16202E}
 @media(max-width:860px){.lang-sw{margin-left:auto}}
+/* Dưới 620px: logo + nút Tư vấn + hộp chọn ngôn ngữ cộng lại rộng 421px,
+   quá 390px của iPhone, nên nút 中 bị cắt mất và bấm không tới. Thu khoảng
+   cách và nhường chỗ là đủ, không phải bỏ nút nào. */
+@media(max-width:620px){
+  .nav-in{gap:10px;padding-left:16px;padding-right:16px}
+  .logo{font-size:18px}.logo img{width:26px;margin-right:2px}
+  .nav-cta{padding:8px 13px;font-size:13px}
+  .lang-sw{margin-left:0;padding:1px}.lang-sw button{padding:5px 7px;font-size:12px}
+}
 /* HERO */
 .hero{background:var(--navy);color:#fff;padding:74px 0 64px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-120px;top:-100px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(198,154,58,.16),transparent 68%)}
@@ -122,7 +131,7 @@ section{padding:62px 0}
 .cta-box h2{color:#fff;font-size:30px;margin-bottom:10px;font-weight:500}
 .cta-box p{color:#A3ADB8;max-width:520px;margin:0 auto 24px}
 footer{background:#0F1722;color:#9AA4AE;padding:44px 0 26px}
-.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-bottom:26px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:26px}
 .foot h4{color:var(--gold-lt);font-family:'Lora',serif;font-weight:500;margin-bottom:12px;font-size:16px}
 .foot a{display:block;font-size:14px;padding:3px 0;color:#9AA4AE}.foot a:hover{color:#fff}
 .foot p{font-size:13px;line-height:1.7;opacity:.85}
@@ -288,6 +297,9 @@ footer{background:#0F1722;color:#9AA4AE;padding:44px 0 26px}
     <div><a class="logo" href="/" style="margin-bottom:12px"><img src="logo-fitop.png" alt="FiTop">FiTop<span>Retreat</span></a>
       <p>Dịch vụ quản lý & bán phòng villa / homestay / nhà nguyên căn cao cấp.<br>CÔNG TY TNHH TƯ VẤN &amp; DỊCH VỤ FITOP · MST 0317740194<br>Lầu 5, số 15 Trần Khắc Chân, P. Tân Định, TP.HCM</p></div>
     <div><h4>Dịch vụ</h4><a href="#cam-ket">3 cam kết</a><a href="#van-hanh">Vận hành A–Z</a><a href="#phi">Bảng phí</a><a href="#tinh">Máy tính doanh thu</a></div>
+    <!-- Dưới 860px thanh menu ngang bị ẩn mà trang không có nút ba gạch, nên
+         trên điện thoại đây là đường duy nhất sang trang khác. -->
+    <div><h4>Trang khác</h4><a href="/mo-hinh">Mô hình vận hành</a><a href="/can-ho">Căn khai thác</a><a href="/blog">Blog</a><a href="/dang-ky-can">Ký gửi căn</a></div>
     <div><h4>Liên hệ</h4><a href="https://zalo.me/0937116819" target="_blank" rel="noopener">Chat Zalo 0937 116 819</a><a href="tel:0937116819">Gọi 0937 116 819</a><a href="mailto:info@fitop.com.vn">info@fitop.com.vn</a><a href="/">Về trang chủ FiTop</a></div>
   </div>
   <div class="copy"><span>© 2026 FiTop Retreat — CÔNG TY TNHH TƯ VẤN &amp; DỊCH VỤ FITOP.</span><span>Vận hành bởi FiTop · ezCloudhotel · OTA · Khóa thông minh</span></div>
