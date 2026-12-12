@@ -73,18 +73,10 @@
   to = "/dich-vu-setup-fnb.html"
   status = 200
 
-# --- Mô hình vận hành: trang chỉ mục + bốn trang loại hình, URL sạch ---
-# Ảnh bìa nằm cùng thư mục (/mo-hinh/bia-*.webp). Không sao: quy tắc không đặt
-# force = true nên Netlify chỉ dùng nó khi KHÔNG có file tĩnh nào khớp — ảnh có
-# thật nên được trả thẳng. Nếu sau này ai thêm force = true vào đây thì ảnh bìa
-# sẽ hỏng hết.
+# --- Dịch vụ Cho thuê & khai thác tài sản: /dich-vu-cho-thue-khai-thac-tai-san ---
 [[redirects]]
-  from = "/mo-hinh"
-  to = "/mo-hinh.html"
-  status = 200
-[[redirects]]
-  from = "/mo-hinh/:slug"
-  to = "/mo-hinh/:slug.html"
+  from = "/dich-vu-cho-thue-khai-thac-tai-san"
+  to = "/dich-vu-cho-thue-khai-thac-tai-san.html"
   status = 200
 
 # --- Blog (danh sách + bài viết .html, URL sạch) ---
