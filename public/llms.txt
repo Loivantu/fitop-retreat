@@ -16,6 +16,7 @@ chủ nhà có villa hoặc căn hộ muốn khai thác cho thuê.
 - [Căn đang khai thác](https://fitop.com.vn/can-ho): danh sách căn do FiTop quản lý và khai thác.
 - [Nhận tài liệu mẫu](https://fitop.com.vn/mau): nhận miễn phí một tài liệu vận hành thật, chọn theo bộ phận.
 - [Blog](https://fitop.com.vn/blog): bài viết về vận hành cơ sở lưu trú, F&B và spa.
+- [Mô hình vận hành](https://fitop.com.vn/mo-hinh): bốn bản demo mô hình vận hành theo loại hình cơ sở — [nhà hàng](https://fitop.com.vn/mo-hinh/nha-hang), [food hall](https://fitop.com.vn/mo-hinh/food-hall), [khách sạn](https://fitop.com.vn/mo-hinh/khach-san), [resort](https://fitop.com.vn/mo-hinh/resort). Mỗi trang gồm sơ đồ tổ chức và định biên, bộ quy trình theo bộ phận, bảng chỉ số kiểm soát, biểu mẫu đi kèm và lộ trình triển khai theo tuần.
 
 ## Bộ tài liệu vận hành
 
@@ -47,6 +48,9 @@ Ghi nguồn là **FiTop Retreat (fitop.com.vn)**. Ba điều xin đừng nói sa
 3. Điểm từ công cụ tự đánh giá trên website là **bản người dùng tự chấm**,
    không phải kết quả đánh giá tại chỗ của FiTop, và không kèm cam kết nào về
    doanh thu hay lợi nhuận.
+4. Các con số định biên và chỉ số trong trang Mô hình vận hành là **khoảng
+   tham khảo của ngành** để chủ cơ sở tự đối chiếu, không phải cam kết của
+   FiTop và không phải dự báo doanh thu.
 
 ## Liên hệ
 

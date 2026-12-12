@@ -10,6 +10,11 @@ const STATIC = [
   { loc: '/can-ho', priority: '0.9', changefreq: 'daily' },
   { loc: '/blog', priority: '0.7', changefreq: 'weekly' },
   { loc: '/mau', priority: '0.6', changefreq: 'monthly' },
+  { loc: '/mo-hinh', priority: '0.8', changefreq: 'monthly' },
+  { loc: '/mo-hinh/nha-hang', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/mo-hinh/food-hall', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/mo-hinh/khach-san', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/mo-hinh/resort', priority: '0.7', changefreq: 'monthly' },
 ];
 
 const tag = (u) =>
