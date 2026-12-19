@@ -265,6 +265,7 @@ $('form-mau').addEventListener('submit', async (e) => {
     const d = await r.json().catch(() => ({}));
 
     if (r.ok && d.ok) {
+      try { if (window.gtag) gtag('event','generate_lead',{form:'xin_mau',bo:boChon,value:1}); } catch (_g) {}
       $('xong-ten').textContent = d.tai_lieu || 'Tài liệu mẫu';
       $('xong-mo').innerHTML =
         'Đã gửi tới <strong>' + esc(email) + '</strong>, bộ <strong>' +

@@ -1228,6 +1228,7 @@ window.taiBaoCao=function(){
   var st=null; for(var i=0;i<sites.length;i++){ if(sites[i].id===active) st=sites[i]; }
   if(!st)return;
   var s=totalScore(), r=rankOf(s), w=weakestDim(), bench=KITS[kit].bench;
+  try{ if(window.gtag) gtag('event','cham_diem_xong',{diem:s,bo:kit,value:1}); }catch(_g){}
   var P=PKG[pickPkg(s)];
   var d=new Date();
   var ngay=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
@@ -1508,6 +1509,7 @@ Object.assign(I18N_T, {
         creating=false;
         if(!res.ok||!res.j||!res.j.order_id){ fail(res.j&&res.j.error); return; }
         order=res.j; lanHong=0; remember(); paint();
+        try{ if(window.gtag) gtag('event','begin_checkout',{currency:'VND',value:(order.total||0),goi:pkg}); }catch(_g){}
         if(code){
           if(order.coupon) msg('Đã áp dụng '+order.coupon+'. Giảm '+fmt(order.discount)+'.',true);
           else msg('Mã không hợp lệ, đã hết hạn, hoặc không áp dụng cho gói đang chọn.',false);
@@ -1536,6 +1538,7 @@ Object.assign(I18N_T, {
   }
   function paid(j){
     stopPoll();
+    try{ if(window.gtag) gtag('event','purchase',{transaction_id:j.order_id,currency:'VND',value:(j.total||0)}); }catch(_g){}
     var right=document.querySelector('.pm-right');
     if(right&&!$('pm-done')){
       var safe = (j.download_url&&/^https?:\/\//i.test(j.download_url)) ? j.download_url : '';
@@ -1656,6 +1659,10 @@ window.hsLead = function(formKey, data){
 window.fiLead = function(form, data){
   try{
     data=data||{};
+    /* Một sự kiện cho MỌI cửa đi qua phễu này — đặt lịch, cộng tác viên,
+       đăng ký — nên thêm cửa mới về sau cũng tự được đếm. Bọc try/catch vì
+       đo đạc hỏng thì chỉ mất số liệu, không được làm hỏng việc gửi form. */
+    try{ if(window.gtag) gtag('event','generate_lead',{form:form,value:1}); }catch(_g){}
     fetch('/api/lead',{ method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({ form:form, name:data.name, phone:data.phone,
         email:data.email||'', business:data.business||'', note:data.note||'',
