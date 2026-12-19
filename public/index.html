@@ -316,7 +316,11 @@ button{font-family:inherit}
   .ch-bang th,.ch-bang td{padding:11px 10px}
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Ghim đúng một phiên bản. "@2" nhận mọi bản 2.x mà jsDelivr phát hành sau
+     này, tức là mã chạy trên trang có thể đổi bất cứ lúc nào mà không ai
+     duyệt. 2.120.0 giống từng byte với bản "@2" đang chạy ngày 12/12/2026.
+     Nâng phiên bản thì sửa ở đây và thử lại phần đăng nhập. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <style>
 .nav-auth{font-size:14px;font-weight:500;padding:8px 15px;border-radius:6px;background:transparent;color:#E3C77A;border:1px solid rgba(198,154,58,.5);cursor:pointer;margin-left:6px}
 .nav-auth:hover{background:rgba(198,154,58,.12)}
