@@ -193,6 +193,10 @@ button{font-family:inherit}
 
 /* SERVICES */
 .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+/* Lưới 3 cột cho Thư viện · Hội viên · Cộng tác viên. Trước đây ép bằng style
+   inline nên media query không thu lại được: trên iPhone ba thẻ bị nhồi vào
+   87–155px, chữ vỡ từng từ và thẻ cuối nằm ngoài màn hình. */
+.svc-grid.g3{grid-template-columns:repeat(3,1fr)}
 .svc{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px}
 .svc-dim{font-size:11px;font-weight:600;padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:11px}
 .svc h4{font-size:15px;font-weight:600;margin-bottom:7px}.svc p{font-size:13px;color:var(--ink-2);line-height:1.6}
@@ -249,12 +253,12 @@ button{font-family:inherit}
 
 @media(max-width:980px){
   .hero-g,.signup{grid-template-columns:1fr;gap:30px}.hero h1{font-size:36px}.sec h2{font-size:27px}
-  .nav-links{display:none}.svc-grid{grid-template-columns:1fr 1fr}.grid3,.steps{grid-template-columns:1fr}
+  .nav-links{display:none}.svc-grid,.svc-grid.g3{grid-template-columns:1fr 1fr}.grid3,.steps{grid-template-columns:1fr}
   .tool-top{grid-template-columns:1fr;text-align:center}.ring{margin:0 auto}.tt-r{text-align:center}.tt p{max-width:none}
   .pill-row{flex-wrap:wrap}.pcol{flex:1 1 44%}.foot-g{grid-template-columns:1fr 1fr}.biz{grid-template-columns:1fr;text-align:center}.biz-ring{margin:0 auto}.biz-kv{justify-content:center}
 }
 @media(max-width:620px){
-  .svc-grid,.foot-g,.fg2{grid-template-columns:1fr}.hero{padding:52px 0 44px}.hero h1{font-size:30px}.signup{padding:28px 20px}
+  .svc-grid,.foot-g,.fg2,.svc-grid.g3{grid-template-columns:1fr}.hero{padding:52px 0 44px}.hero h1{font-size:30px}.signup{padding:28px 20px}
   .wrap,.nav-in{padding-left:18px;padding-right:18px}.cri{grid-template-columns:1fr;gap:8px}.seg{width:100%}.seg button{flex:1}
   .hc-dims,.sc-dims{grid-template-columns:repeat(2,1fr)}.rx-i{grid-template-columns:auto 1fr}.rx-gain{grid-column:2;text-align:left}
 }
@@ -352,9 +356,9 @@ button{font-family:inherit}
 .nav-lang-m .lang-b{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border-radius:9px;font-size:14px;color:#C4CCD6;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit}
 .nav-lang-m .lang-b:hover{background:rgba(198,154,58,.12);color:#fff}
 .nav-lang-m .lang-b.on{color:var(--gold-lt)}
-.nav-cta{padding:9px 18px;border-radius:8px;transition:transform .15s,background .15s,box-shadow .15s}
+.nav-cta{padding:9px 18px;border-radius:8px;white-space:nowrap;transition:transform .15s,background .15s,box-shadow .15s}
 .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(198,154,58,.3)}
-.nav-auth{border-radius:8px}
+.nav-auth{border-radius:8px;white-space:nowrap}
 .nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:9px;margin-left:auto}
 .nav-burger span{display:block;width:22px;height:2px;background:#C4CCD6;border-radius:2px;transition:.25s}
 /* z-index 55 chứ không phải 65. Lý do: .nav có backdrop-filter nên nó tạo ra
@@ -436,7 +440,21 @@ button{font-family:inherit}
 .btn{transition:transform .15s ease,background .15s,border-color .15s,box-shadow .15s}
 .btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(198,154,58,.32)}
 html{scroll-padding-top:74px}
-@media(max-width:920px){
+/* Thanh menu ngang chứa 7 mục + logo + đăng nhập + nút Thêm cơ sở, cộng lại
+   rộng hơn khung 1140px. Đo thực tế: bị cắt mất phần bên phải ở MỌI bề ngang
+   từ 921px tới khoảng 1575px — nghĩa là gần như mọi laptop đều không thấy nút
+   Đăng nhập và Thêm cơ sở. Hai mức dưới đây vá hết dải đó: dưới 1240px dùng
+   ngăn kéo, từ 1241 tới 1595 thu khoảng cách và cỡ chữ cho vừa. */
+@media(min-width:1241px) and (max-width:1595px){
+  .nav-in{gap:12px;padding-left:20px;padding-right:20px}
+  .nav-links{gap:16px;margin-left:24px}
+  .nav-links>a,.nav-dd-t{font-size:13.5px}
+  .nav-right{gap:8px}
+  .nav-cta{padding:8px 14px;font-size:13.5px}
+  .nav-auth{font-size:13.5px;white-space:nowrap}
+  .nav-cta{white-space:nowrap}
+}
+@media(max-width:1240px){
   .nav-links{display:flex;position:fixed;top:0;right:0;height:100dvh;width:min(84vw,340px);flex-direction:column;align-items:stretch;gap:2px;background:#141d29;border-left:1px solid rgba(198,154,58,.18);padding:78px 20px 24px;margin:0;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);z-index:66;overflow-y:auto}
   .nav-links.open{transform:translateX(0);box-shadow:-20px 0 60px rgba(0,0,0,.4)}
   .nav-links>a,.nav-dd-t{font-size:17px;padding:12px 2px;width:100%;justify-content:flex-start}
@@ -647,7 +665,7 @@ html{scroll-padding-top:74px}
 <!-- THƯ VIỆN TÀI LIỆU -->
 <section class="sec sec-sand" id="thuvien"><div class="wrap">
   <div class="sec-head" style="max-width:720px"><p class="sec-tag">Thư viện vận hành</p><h2>Tài liệu hướng dẫn quản lý nhà hàng – khách sạn</h2><p>Bộ tài liệu chuẩn hoá theo từng bộ phận và từng cấp độ, biên soạn từ thực tế vận hành resort – F&B tại Việt Nam. Tài khoản miễn phí xem được mục lục; mở khoá từng bộ khi cần dùng.</p></div>
-  <div class="svc-grid" style="grid-template-columns:repeat(3,1fr)">
+  <div class="svc-grid g3">
     <div class="svc"><span class="svc-dim" style="background:#EAF1F7;color:#2A5A86">Lễ tân · Buồng phòng</span><h4>Front Office &amp; Housekeeping</h4><p>SOP đón – tiễn khách, nhận đặt phòng, xử lý phàn nàn, quy trình dọn buồng, kiểm tra chất lượng phòng, quản lý đồ thất lạc.</p><p style="margin-top:8px;font-size:12px;color:var(--ink-3)">18 tài liệu · Cơ bản → Quản lý</p></div>
     <div class="svc"><span class="svc-dim" style="background:#FBEDEC;color:#B8433A">Nhà hàng · Bếp</span><h4>F&amp;B Service &amp; Kitchen</h4><p>SOP phục vụ bàn 3–4–5 sao, quy trình bếp, an toàn thực phẩm, định lượng – định mức món, kiểm soát tồn kho bếp, vệ sinh HACCP.</p><p style="margin-top:8px;font-size:12px;color:var(--ink-3)">16 tài liệu · Cơ bản → Quản lý</p></div>
     <div class="svc"><span class="svc-dim" style="background:#EAF3EE;color:#357254">Kinh doanh · Marketing</span><h4>Sales &amp; Marketing</h4><p>Chính sách giá – hạng phòng, quản lý kênh OTA, chăm sóc khách hàng, kịch bản bán hàng, xây dựng gói dịch vụ, chương trình khách quen.</p><p style="margin-top:8px;font-size:12px;color:var(--ink-3)">9 tài liệu · Cơ bản → Nâng cao</p></div>
@@ -675,7 +693,7 @@ html{scroll-padding-top:74px}
 <section class="sec sec-sand" id="hoivien"><div class="wrap">
   <div class="sec-head" style="max-width:720px"><p class="sec-tag">Hội viên</p><h2>Chính sách hội viên, đăng ký &amp; mức phí</h2><p>Tài khoản miễn phí để dùng công cụ tự đánh giá và xem mục lục tài liệu. Khi cần dùng một bộ tài liệu, anh chị mở khoá theo bộ — trả một lần, dùng lâu dài.</p></div>
 
-  <div class="svc-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:26px">
+  <div class="svc-grid g3" style="margin-bottom:26px">
     <div class="svc" style="border-color:var(--gold);border-width:1.5px"><span class="svc-dim" style="background:var(--green-bg);color:var(--green)">Miễn phí</span><h4>Tài khoản cơ bản</h4><p>Dùng công cụ đánh giá sức khoẻ cơ sở, lưu hồ sơ trên thiết bị, xem mục lục thư viện, nhận kế hoạch hành động gợi ý. Đăng ký bằng số điện thoại hoặc Zalo.</p><p style="margin-top:10px;font-size:20px;font-weight:700;color:var(--ink)">0đ</p></div>
     <div class="svc"><span class="svc-dim" style="background:#EAF1F7;color:#2A5A86">Theo bộ phận</span><h4>Một bộ phận</h4><p>Mở khoá tài liệu của một bộ phận trong thư viện. Tải về bản PDF có đóng dấu tên người mua, kèm biểu mẫu và checklist. Nhận bản cập nhật trong 12 tháng.</p><p style="margin-top:10px;font-size:20px;font-weight:700;color:var(--ink)">250.000đ <span style="font-size:13px;font-weight:500;color:var(--ink-3)">/ bộ phận</span></p></div>
     <div class="svc" style="border-color:var(--gold);border-width:1.5px"><span class="svc-dim" style="background:var(--gold-bg);color:var(--gold-dk)">Đáng tiền nhất</span><h4>Trọn thư viện</h4><p>Cả 6 bộ phận, 66 tài liệu — Lễ tân·Buồng phòng, Nhà hàng·Bếp, Kinh doanh·Marketing, Nhân sự·Đào tạo, Tài chính·Kiểm soát, An toàn·Pháp lý. Nhận bản cập nhật trong 12 tháng.</p><p style="margin-top:10px;font-size:20px;font-weight:700;color:var(--ink)">1.290.000đ <span style="font-size:13px;font-weight:500;color:var(--ink-3)">· rẻ hơn mua lẻ 210.000đ</span></p></div>
@@ -755,7 +773,7 @@ html{scroll-padding-top:74px}
 <section class="sec" id="ctv"><div class="wrap">
   <div class="ctv-banner"><img src="foodhall.webp" alt="Nhà hàng, food hall – khách hàng mục tiêu của FiTop" loading="lazy" width="1600" height="806"><div class="ctv-banner-cap">Nhà hàng · Food hall · Khách sạn · Resort — mỗi cơ sở anh/chị quen biết đều có thể là một đơn hàng FiTop.</div></div>
   <div class="sec-head" style="max-width:740px"><p class="sec-tag">Cộng tác viên</p><h2>Trở thành Cộng tác viên FiTop</h2><p>Giới thiệu tài liệu và dịch vụ FiTop tới chủ nhà hàng, khách sạn, homestay — nhận hoa hồng theo bậc, có mã riêng để theo dõi minh bạch.</p></div>
-  <div class="svc-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:26px">
+  <div class="svc-grid g3" style="margin-bottom:26px">
     <div class="svc"><span class="svc-dim" style="background:var(--gold-bg);color:var(--gold-dk)">Hoa hồng</span><h4>Theo bậc, minh bạch</h4><p>Tài liệu Online <strong>30%</strong> (40% khi đạt mốc tháng) · Tài liệu USB <strong>25–30%</strong> · Gói dịch vụ tư vấn <strong>10–15%</strong> hoặc phí giới thiệu cố định. Tính trên giá sau giảm, đối soát và chi trả hàng tháng.</p></div>
     <div class="svc"><span class="svc-dim" style="background:#EAF1F7;color:#2A5A86">Điều kiện</span><h4>Ai phù hợp</h4><p>Quản lý, nhân sự nhà hàng – khách sạn; giảng viên nghề; đơn vị thiết kế – thi công; chủ homestay, resort có cộng đồng; KOL ngành F&amp;B. Từ 18 tuổi, có Zalo và tài khoản ngân hàng nhận hoa hồng.</p></div>
     <div class="svc"><span class="svc-dim" style="background:var(--green-bg);color:var(--green)">Cách làm</span><h4>3 bước</h4><p><strong>1.</strong> Điền form đăng ký bên dưới. <strong>2.</strong> FiTop duyệt và cấp mã riêng <span class="ctv-code">CTV-XXXX</span> trong 24 giờ làm việc. <strong>3.</strong> Chia sẻ mã hoặc link <span class="ctv-code">fitop.com.vn/?ma=CTV-XXXX</span> — khách dùng mã được giảm, anh chị nhận hoa hồng.</p></div>
